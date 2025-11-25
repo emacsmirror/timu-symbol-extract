@@ -1,0 +1,22 @@
+#+TITLE: TIMU-SYMBOL-EXTRACT - CONTRIBUTING
+#+AUTHOR: Aimé Bertrand
+#+DATE: [2025-11-25 Tue]
+#+LANGUAGE: en
+#+OPTIONS: d:t toc:nil num:nil
+#+HTML_HEAD: <link rel="stylesheet" type="text/css" href="https://macowners.club/css/timu-macos-dark.css" />
+#+FILETAGS: defaults tools helper
+#+STARTUP: indent showall
+
+* Do you!
+You can copy/fork the code and do whatever you want with it. See the [[https://gitlab.com/aimebertrand/timu-symbol-extract/-/blob/main/LICENSE][LICENSE]].
+
+* Contributing here
+** Rules
+Be nice!
+
+** Do describe your changes
+Please write the summary of the PR in plain English. If it’s easier for you, feel free to use French or German instead. The most important thing is to provide a clear explanation.
+
+* Disclaimer
+- I might be slow with merging requests. I will try my best, though.
+- Please don't be sad/mad if a PR is not accepted. However, see the "Do You!" section.

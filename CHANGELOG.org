@@ -1,0 +1,13 @@
+#+TITLE: TIMU-SYMBOL-EXTRACT - CHANGELOG
+#+AUTHOR: Aimé Bertrand
+#+DATE: [2025-11-25 Tue]
+#+LANGUAGE: en
+#+OPTIONS: d:t toc:nil num:nil
+#+HTML_HEAD: <link rel="stylesheet" type="text/css" href="https://macowners.club/css/timu-macos-dark.css" />
+#+FILETAGS: defaults tools helper
+#+STARTUP: indent showall
+
+All notable changes to the =timu-symbol-extract= package will be documented in this file.
+
+* 2025-11-25 - [version 1.0]
+- Initial commit
