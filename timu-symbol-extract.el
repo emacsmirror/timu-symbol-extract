@@ -41,6 +41,25 @@
 (require 'org)
 
 
+;;;; Customization
+(defgroup timu-symbol-extract nil
+  "Extract symbols from Emacs Lisp files to org tables."
+  :group 'tools
+  :prefix "timu-symbol-extract-")
+
+(defcustom timu-symbol-extract-file-pattern "\\.el$"
+  "Default file pattern for directory scans.
+Only files matching this regexp will be processed."
+  :type 'regexp
+  :group 'timu-symbol-extract)
+
+(defcustom timu-symbol-extract-recursive t
+  "Whether to scan directories recursively.
+When non-nil, subdirectories are included in the scan."
+  :type 'boolean
+  :group 'timu-symbol-extract)
+
+
 ;;;; Private helper functions
 (defun timu-symbol-extract--from-file (file extractor)
   "Extract definitions from FILE using EXTRACTOR function."
@@ -51,16 +70,21 @@
 
 (defun timu-symbol-extract--from-directory (dir extractor &optional pattern)
   "Extract definitions from DIR using EXTRACTOR function.
-Optional PATTERN specifies file pattern (default: \"\\\\.el$\")."
-  (let* ((pattern (or pattern "\\.el$"))
-         (files (directory-files-recursively dir pattern))
+Optional PATTERN specifies file pattern.
+Uses `timu-symbol-extract-file-pattern' if PATTERN is nil.
+Uses `timu-symbol-extract-recursive' to determine scan depth."
+  (let* ((pattern (or pattern timu-symbol-extract-file-pattern))
+         (files (if timu-symbol-extract-recursive
+                    (directory-files-recursively dir pattern)
+                  (directory-files dir t pattern)))
          (all-definitions '()))
     (dolist (file files)
-      (message "Processing %s..." file)
-      (let ((definitions (funcall extractor file)))
-        (dolist (def definitions)
-          (push (plist-put def :file (file-relative-name file dir))
-                all-definitions))))
+      (when (file-regular-p file)
+        (message "Processing %s..." file)
+        (let ((definitions (funcall extractor file)))
+          (dolist (def definitions)
+            (push (plist-put def :file (file-relative-name file dir))
+                  all-definitions)))))
     (nreverse all-definitions)))
 
 (defun timu-symbol-extract--to-org-table (definitions buffer-name label)
@@ -192,19 +216,22 @@ Returns a list of plists with :name, :kind, and :docstring-first-line."
 ;;;; Directory extraction functions
 (defun timu-symbol-extract-definitions-from-directory (dir &optional pattern)
   "Extract all definitions from elisp files in DIR.
-Optional PATTERN specifies file pattern (default: \"\\\\.el$\")."
+Optional PATTERN specifies file pattern.
+Uses `timu-symbol-extract-file-pattern' if PATTERN is nil."
   (timu-symbol-extract--from-directory
    dir #'timu-symbol-extract-definitions-from-file pattern))
 
 (defun timu-symbol-extract-functions-from-directory (dir &optional pattern)
   "Extract all function definitions from elisp files in DIR.
-Optional PATTERN specifies file pattern (default: \"\\\\.el$\")."
+Optional PATTERN specifies file pattern.
+Uses `timu-symbol-extract-file-pattern' if PATTERN is nil."
   (timu-symbol-extract--from-directory
    dir #'timu-symbol-extract-functions-from-file pattern))
 
 (defun timu-symbol-extract-variables-from-directory (dir &optional pattern)
   "Extract all variable definitions from elisp files in DIR.
-Optional PATTERN specifies file pattern (default: \"\\\\.el$\")."
+Optional PATTERN specifies file pattern.
+Uses `timu-symbol-extract-file-pattern' if PATTERN is nil."
   (timu-symbol-extract--from-directory
    dir #'timu-symbol-extract-variables-from-file pattern))
 
@@ -213,7 +240,8 @@ Optional PATTERN specifies file pattern (default: \"\\\\.el$\")."
 ;;;###autoload
 (defun timu-symbol-extract-definitions-to-org-table (dir &optional pattern)
   "Create an `org-mode' table of all definitions from DIR.
-Optional PATTERN specifies file pattern (default: \"\\\\.el$\")."
+Optional PATTERN specifies file pattern.
+Uses `timu-symbol-extract-file-pattern' if PATTERN is nil."
   (interactive "DDirectory: ")
   (timu-symbol-extract--to-org-table
    (timu-symbol-extract-definitions-from-directory dir pattern)
@@ -222,7 +250,8 @@ Optional PATTERN specifies file pattern (default: \"\\\\.el$\")."
 ;;;###autoload
 (defun timu-symbol-extract-functions-to-org-table (dir &optional pattern)
   "Create an `org-mode' table of functions from DIR.
-Optional PATTERN specifies file pattern (default: \"\\\\.el$\")."
+Optional PATTERN specifies file pattern.
+Uses `timu-symbol-extract-file-pattern' if PATTERN is nil."
   (interactive "DDirectory: ")
   (timu-symbol-extract--to-org-table
    (timu-symbol-extract-functions-from-directory dir pattern)
@@ -231,7 +260,8 @@ Optional PATTERN specifies file pattern (default: \"\\\\.el$\")."
 ;;;###autoload
 (defun timu-symbol-extract-variables-to-org-table (dir &optional pattern)
   "Create an `org-mode' table of variables from DIR.
-Optional PATTERN specifies file pattern (default: \"\\\\.el$\")."
+Optional PATTERN specifies file pattern.
+Uses `timu-symbol-extract-file-pattern' if PATTERN is nil."
   (interactive "DDirectory: ")
   (timu-symbol-extract--to-org-table
    (timu-symbol-extract-variables-from-directory dir pattern)

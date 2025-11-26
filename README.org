@@ -23,6 +23,37 @@ Or load it directly:
   (load-file "/path/to/timu-symbol-extract.el")
 #+end_src
 
+* Customization
+
+Customize via =M-x customize-group RET timu-symbol-extract RET= or in your init file:
+
+** timu-symbol-extract-file-pattern
+
+Default file pattern for directory scans. Only files matching this regexp will be processed.
+
+- Type: =regexp=
+- Default: ="\\.el$"=
+
+#+begin_src emacs-lisp
+  ;; Only scan files ending in -mode.el
+  (setq timu-symbol-extract-file-pattern "-mode\\.el$")
+
+  ;; Exclude test files
+  (setq timu-symbol-extract-file-pattern "^[^t].*\\.el$")
+#+end_src
+
+** timu-symbol-extract-recursive
+
+Whether to scan directories recursively. When non-nil, subdirectories are included in the scan.
+
+- Type: =boolean=
+- Default: =t=
+
+#+begin_src emacs-lisp
+  ;; Only scan top-level directory
+  (setq timu-symbol-extract-recursive nil)
+#+end_src
+
 * Usage
 ** Interactive Commands
 *** Extract from Directory
@@ -68,10 +99,11 @@ Example: =M-x timu-symbol-extract-definitions-to-org-table RET ~/my-elisp/ RET=
 *** Directory Extraction
 
 #+begin_src emacs-lisp
-  ;; Extract from directory (recursively scans .el files)
+  ;; Extract from directory (uses timu-symbol-extract-file-pattern and
+  ;; timu-symbol-extract-recursive)
   (timu-symbol-extract-definitions-from-directory "~/my-elisp/")
 
-  ;; With custom file pattern
+  ;; Override file pattern for this call only
   (timu-symbol-extract-functions-from-directory "~/my-elisp/" "-mode\\.el$")
 #+end_src
 
@@ -96,6 +128,13 @@ The generated org table has four columns:
 | =custom variable= | Defined with =defcustom=                  |
 
 * Function Reference
+** Custom Variables
+
+| Variable                         | Default  | Description              |
+|----------------------------------+----------+--------------------------|
+| =timu-symbol-extract-file-pattern= | ="\\.el$"= | Regexp for files to scan |
+| =timu-symbol-extract-recursive=    | =t=        | Scan subdirectories      |
+
 ** Buffer Functions
 
 | Function                                    | Returns         |
