@@ -5,7 +5,7 @@
 ;; Package-Requires: ((emacs "28.1"))
 ;; Created: 2025-11-25
 ;; Keywords: defaults tools helper
-;; Homepage: https://gitlab.com/aimebertrand/dotemacs
+;; Homepage: https://gitlab.com/aimebertrand/timu-symbol-extract
 ;; This file is NOT part of GNU Emacs.
 
 ;; The MIT License (MIT)
