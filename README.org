@@ -7,12 +7,11 @@
 #+FILETAGS: defaults tools helper
 #+STARTUP: indent showall
 
-Emacs Lisp functions to scan directories for function and variable definitions and output them in org-mode table format.
+Emacs Lisp package to scan directories for function and variable definitions and output them in org-mode table format.
 
 * Installation
-1. Save =timu-symbol-extract.el= to your Emacs load path
 
-2. Add to your init file:
+Save =timu-symbol-extract.el= to your Emacs load path and add to your init file:
 
 #+begin_src emacs-lisp
   (require 'timu-symbol-extract)
@@ -21,110 +20,122 @@ Emacs Lisp functions to scan directories for function and variable definitions a
 Or load it directly:
 
 #+begin_src emacs-lisp
-  (load-file "/path/to/timu-symbol-extract-functions.el")
+  (load-file "/path/to/timu-symbol-extract.el")
 #+end_src
 
 * Usage
-** Extract Everything (Functions + Variables)
-*** =timu-symbol-extract-definitions-to-org-table=
-Extract all definitions from all =.el= files in a directory.
+** Interactive Commands
+*** Extract from Directory
+
+| Command                                      | Description                                     |
+|----------------------------------------------+-------------------------------------------------|
+| =timu-symbol-extract-definitions-to-org-table= | Extract all definitions (functions + variables) |
+| =timu-symbol-extract-functions-to-org-table=   | Extract only functions                          |
+| =timu-symbol-extract-variables-to-org-table=   | Extract only variables                          |
+
+Example: =M-x timu-symbol-extract-definitions-to-org-table RET ~/my-elisp/ RET=
+
+*** Extract from Current Buffer
+
+| Command                                                   | Description             |
+|-----------------------------------------------------------+-------------------------|
+| =timu-symbol-extract-definitions-to-org-table-current-file= | Extract all definitions |
+| =timu-symbol-extract-functions-to-org-table-current-file=   | Extract only functions  |
+| =timu-symbol-extract-variables-to-org-table-current-file=   | Extract only variables  |
+
+** Programmatic Use
+*** Buffer Extraction
 
 #+begin_src emacs-lisp
-  M-x timu-symbol-extract-definitions-to-org-table
+  ;; Get all definitions from current buffer
+  (timu-symbol-extract-definitions-from-buffer)
+
+  ;; Get only functions
+  (timu-symbol-extract-functions-from-buffer)
+
+  ;; Get only variables
+  (timu-symbol-extract-variables-from-buffer)
 #+end_src
 
-*** =timu-symbol-extract-definitions-to-org-table-current-file=
-Extract all definitions from the current buffer.
+*** File Extraction
 
 #+begin_src emacs-lisp
-  M-x timu-symbol-extract-definitions-to-org-table-current-file
+  (timu-symbol-extract-definitions-from-file "/path/to/file.el")
+  (timu-symbol-extract-functions-from-file "/path/to/file.el")
+  (timu-symbol-extract-variables-from-file "/path/to/file.el")
 #+end_src
 
-** Extract Functions Only
-*** =timu-symbol-extract-functions-to-org-table=
-Extract only functions from a directory.
+*** Directory Extraction
 
 #+begin_src emacs-lisp
-  M-x timu-symbol-extract-functions-to-org-table
+  ;; Extract from directory (recursively scans .el files)
+  (timu-symbol-extract-definitions-from-directory "~/my-elisp/")
+
+  ;; With custom file pattern
+  (timu-symbol-extract-functions-from-directory "~/my-elisp/" "-mode\\.el$")
 #+end_src
-
-*** =timu-symbol-extract-functions-to-org-table-current-file=
-Extract only functions from the current buffer.
-
-#+begin_src emacs-lisp
-  M-x timu-symbol-extract-functions-to-org-table-current-file
-#+end_src
-
-** Extract Variables Only
-*** =timu-symbol-extract-variables-to-org-table=
-Extract only variables (defvar/defcustom) from a directory.
-
-#+begin_src emacs-lisp
-  M-x timu-symbol-extract-variables-to-org-table
-#+end_src
-
-*** =timu-symbol-extract-variables-to-org-table-current-file=
-Extract only variables from the current buffer.
-
-#+begin_src emacs-lisp
-  M-x timu-symbol-extract-variables-to-org-table-current-file
-#+end_src
-
-** Helper Functions
-| Function                                         | Description                           |
-|--------------------------------------------------+---------------------------------------|
-| =timu-symbol-extract-definitions-from-directory= | Returns raw list of all definitions   |
-| =timu-symbol-extract-functions-from-directory=   | Returns raw list of functions         |
-| =timu-symbol-extract-variables-from-directory=   | Returns raw list of variables         |
-| =timu-symbol-extract-definitions-from-file=      | Extract all from a single file        |
-| =timu-symbol-extract-functions-from-file=        | Extract functions from a single file  |
-| =timu-symbol-extract-variables-from-file=        | Extract variables from a single file  |
-| =timu-symbol-extract-functions-from-buffer=      | Extract functions from current buffer |
-| =timu-symbol-extract-variables-from-buffer=      | Extract variables from current buffer |
-| =timu-symbol-extract-definitions-from-buffer=    | Extract all from current buffer       |
 
 * Output Format
-| Kind      | File        | Name        | Docstring                   |
-|-----------+-------------+-------------+-----------------------------|
-| defun     | utils.el    | my-function | Does something useful       |
-| command   | commands.el | my-command  | Interactive command that... |
-| defvar    | config.el   | my-var      | Stores the configuration    |
-| defcustom | config.el   | my-custom   | User-customizable option    |
 
-- *Kind*: =command=, =function=, =variable=, or =custom variable=
-- *File*: Relative path from scanned directory
-- *Name*: Name of the definition
-- *Docstring*: First line of the documentation string
+The generated org table has four columns:
 
-* Examples
-** Extract everything
-#+begin_src emacs-lisp
-  (timu-symbol-extract-definitions-to-org-table "~/.emacs.d/lisp/")
-#+end_src
+| Kind            | File        | Name        | Docstring                   |
+|-----------------+-------------+-------------+-----------------------------|
+| command         | commands.el | my-command  | Interactive command that... |
+| function        | utils.el    | my-function | Does something useful       |
+| variable        | config.el   | my-var      | Stores the configuration    |
+| custom variable | config.el   | my-custom   | User-customizable option    |
 
-** Extract only functions
-#+begin_src emacs-lisp
-  (timu-symbol-extract-functions-to-org-table "~/.emacs.d/lisp/")
-#+end_src
+** Kind Values
 
-** Extract only variables
-#+begin_src emacs-lisp
-  (timu-symbol-extract-variables-to-org-table "~/.emacs.d/lisp/")
-#+end_src
+| Kind            | Description                             |
+|-----------------+-----------------------------------------|
+| =command=         | Interactive function (callable via =M-x=) |
+| =function=        | Non-interactive function                |
+| =variable=        | Defined with =defvar=                     |
+| =custom variable= | Defined with =defcustom=                  |
 
-** Custom file pattern
-#+begin_src emacs-lisp
-  (timu-symbol-extract-definitions-to-org-table "/path/to/dir" "-mode\\.el$")
-#+end_src
+* Function Reference
+** Buffer Functions
 
-* Features
-- Recursively scans directories for =.el= files
-- Extracts =defun=, =command=, =defvar=, and =defcustom=
-- Detects interactive commands using =commandp=
-- Extracts first line of docstrings
-- Escapes pipe characters for org-mode compatibility
-- Auto-aligns org tables
+| Function                                    | Returns         |
+|---------------------------------------------+-----------------|
+| =timu-symbol-extract-definitions-from-buffer= | All definitions |
+| =timu-symbol-extract-functions-from-buffer=   | Functions only  |
+| =timu-symbol-extract-variables-from-buffer=   | Variables only  |
 
-* Notes
-- Requires Emacs 25.1+ for =directory-files-recursively=
-- Requires =org-mode= for table alignment
+** File Functions
+
+| Function                                  | Returns         |
+|-------------------------------------------+-----------------|
+| =timu-symbol-extract-definitions-from-file= | All definitions |
+| =timu-symbol-extract-functions-from-file=   | Functions only  |
+| =timu-symbol-extract-variables-from-file=   | Variables only  |
+
+** Directory Functions
+
+| Function                                       | Returns         |
+|------------------------------------------------+-----------------|
+| =timu-symbol-extract-definitions-from-directory= | All definitions |
+| =timu-symbol-extract-functions-from-directory=   | Functions only  |
+| =timu-symbol-extract-variables-from-directory=   | Variables only  |
+
+** Org Table Functions (Directory)
+
+| Function                                     | Output Buffer           |
+|----------------------------------------------+-------------------------|
+| =timu-symbol-extract-definitions-to-org-table= | =*Definition Extraction*= |
+| =timu-symbol-extract-functions-to-org-table=   | =*Function Extraction*=   |
+| =timu-symbol-extract-variables-to-org-table=   | =*Variable Extraction*=   |
+
+** Org Table Functions (Current File)
+
+| Function                                                  | Output Buffer           |
+|-----------------------------------------------------------+-------------------------|
+| =timu-symbol-extract-definitions-to-org-table-current-file= | =*Definition Extraction*= |
+| =timu-symbol-extract-functions-to-org-table-current-file=   | =*Function Extraction*=   |
+| =timu-symbol-extract-variables-to-org-table-current-file=   | =*Variable Extraction*=   |
+
+* License
+
+MIT License. See source file for details.
