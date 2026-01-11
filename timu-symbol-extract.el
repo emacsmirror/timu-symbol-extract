@@ -4,7 +4,7 @@
 ;; Version: 1.0
 ;; Package-Requires: ((emacs "28.1"))
 ;; Created: 2025-11-25
-;; Keywords: defaults tools helper
+;; Keywords: defaults tools helper elisp
 ;; Homepage: https://gitlab.com/aimebertrand/timu-symbol-extract
 ;; This file is NOT part of GNU Emacs.
 
@@ -33,7 +33,7 @@
 
 ;;; Commentary:
 ;; Functions to scan directory for function and variable definitions
-;; and output to org-mode table
+;; in elisp files and output to org-mode table
 
 ;;; Code:
 
@@ -47,7 +47,7 @@
   :group 'tools
   :prefix "timu-symbol-extract-")
 
-(defcustom timu-symbol-extract-file-pattern "\\.el$"
+(defcustom timu-symbol-extract-file-pattern "\\.el\\'"
   "Default file pattern for directory scans.
 Only files matching this regexp will be processed."
   :type 'regexp
