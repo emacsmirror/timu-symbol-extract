@@ -32,14 +32,14 @@ Customize via =M-x customize-group RET timu-symbol-extract RET= or in your init 
 Default file pattern for directory scans. Only files matching this regexp will be processed.
 
 - Type: =regexp=
-- Default: ="\\.el$"=
+- Default: ="\\.el\\'"=
 
 #+begin_src emacs-lisp
   ;; Only scan files ending in -mode.el
-  (setq timu-symbol-extract-file-pattern "-mode\\.el$")
+  (setq timu-symbol-extract-file-pattern "-mode\\.el\\'")
 
   ;; Exclude test files
-  (setq timu-symbol-extract-file-pattern "^[^t].*\\.el$")
+  (setq timu-symbol-extract-file-pattern "^[^t].*\\.el\\'")
 #+end_src
 
 ** timu-symbol-extract-recursive
@@ -104,7 +104,7 @@ Example: =M-x timu-symbol-extract-definitions-to-org-table RET ~/my-elisp/ RET=
   (timu-symbol-extract-definitions-from-directory "~/my-elisp/")
 
   ;; Override file pattern for this call only
-  (timu-symbol-extract-functions-from-directory "~/my-elisp/" "-mode\\.el$")
+  (timu-symbol-extract-functions-from-directory "~/my-elisp/" "-mode\\.el\\'")
 #+end_src
 
 * Output Format
@@ -130,10 +130,10 @@ The generated org table has four columns:
 * Function Reference
 ** Custom Variables
 
-| Variable                         | Default  | Description              |
-|----------------------------------+----------+--------------------------|
-| =timu-symbol-extract-file-pattern= | ="\\.el$"= | Regexp for files to scan |
-| =timu-symbol-extract-recursive=    | =t=        | Scan subdirectories      |
+| Variable                         | Default    | Description              |
+|----------------------------------+------------+--------------------------|
+| =timu-symbol-extract-file-pattern= | ="\\.el\\'"= | Regexp for files to scan |
+| =timu-symbol-extract-recursive=    | =t=          | Scan subdirectories      |
 
 ** Buffer Functions
 
