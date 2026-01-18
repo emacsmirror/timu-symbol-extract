@@ -7,6 +7,8 @@
 #+FILETAGS: defaults tools helper
 #+STARTUP: indent showall
 
+#+html: <p align="left"><img src="https://melpa.org/packages/timu-symbol-extract-badge.svg"/></p>
+
 Emacs Lisp package to scan directories for function and variable definitions and output them in org-mode table format.
 
 * Installation
