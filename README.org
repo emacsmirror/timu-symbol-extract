@@ -60,8 +60,8 @@ Whether to scan directories recursively. When non-nil, subdirectories are includ
 ** Interactive Commands
 *** Extract from Directory
 
-| Command                                      | Description                                     |
-|----------------------------------------------+-------------------------------------------------|
+| Command                                        | Description                                     |
+|------------------------------------------------+-------------------------------------------------|
 | =timu-symbol-extract-definitions-to-org-table= | Extract all definitions (functions + variables) |
 | =timu-symbol-extract-functions-to-org-table=   | Extract only functions                          |
 | =timu-symbol-extract-variables-to-org-table=   | Extract only variables                          |
@@ -70,8 +70,8 @@ Example: =M-x timu-symbol-extract-definitions-to-org-table RET ~/my-elisp/ RET=
 
 *** Extract from Current Buffer
 
-| Command                                                   | Description             |
-|-----------------------------------------------------------+-------------------------|
+| Command                                                     | Description             |
+|-------------------------------------------------------------+-------------------------|
 | =timu-symbol-extract-definitions-to-org-table-current-file= | Extract all definitions |
 | =timu-symbol-extract-functions-to-org-table-current-file=   | Extract only functions  |
 | =timu-symbol-extract-variables-to-org-table-current-file=   | Extract only variables  |
@@ -122,18 +122,18 @@ The generated org table has four columns:
 
 ** Kind Values
 
-| Kind            | Description                             |
-|-----------------+-----------------------------------------|
+| Kind              | Description                               |
+|-------------------+-------------------------------------------|
 | =command=         | Interactive function (callable via =M-x=) |
-| =function=        | Non-interactive function                |
+| =function=        | Non-interactive function                  |
 | =variable=        | Defined with =defvar=                     |
 | =custom variable= | Defined with =defcustom=                  |
 
 * Function Reference
 ** Custom Variables
 
-| Variable                         | Default    | Description              |
-|----------------------------------+------------+--------------------------|
+| Variable                           | Default      | Description              |
+|------------------------------------+--------------+--------------------------|
 | =timu-symbol-extract-file-pattern= | ="\\.el\\'"= | Regexp for files to scan |
 | =timu-symbol-extract-recursive=    | =t=          | Scan subdirectories      |
 
@@ -163,19 +163,19 @@ The generated org table has four columns:
 
 ** Org Table Functions (Directory)
 
-| Function                                     | Output Buffer           |
-|----------------------------------------------+-------------------------|
-| =timu-symbol-extract-definitions-to-org-table= | =*Definition Extraction*= |
-| =timu-symbol-extract-functions-to-org-table=   | =*Function Extraction*=   |
-| =timu-symbol-extract-variables-to-org-table=   | =*Variable Extraction*=   |
+| Function                                       | Output Buffer           |
+|------------------------------------------------+-------------------------|
+| =timu-symbol-extract-definitions-to-org-table= | *Definition Extraction* |
+| =timu-symbol-extract-functions-to-org-table=   | *Function Extraction*   |
+| =timu-symbol-extract-variables-to-org-table=   | *Variable Extraction*   |
 
 ** Org Table Functions (Current File)
 
-| Function                                                  | Output Buffer           |
-|-----------------------------------------------------------+-------------------------|
-| =timu-symbol-extract-definitions-to-org-table-current-file= | =*Definition Extraction*= |
-| =timu-symbol-extract-functions-to-org-table-current-file=   | =*Function Extraction*=   |
-| =timu-symbol-extract-variables-to-org-table-current-file=   | =*Variable Extraction*=   |
+| Function                                                    | Output Buffer           |
+|-------------------------------------------------------------+-------------------------|
+| =timu-symbol-extract-definitions-to-org-table-current-file= | *Definition Extraction* |
+| =timu-symbol-extract-functions-to-org-table-current-file=   | *Function Extraction*   |
+| =timu-symbol-extract-variables-to-org-table-current-file=   | *Variable Extraction*   |
 
 * License
 
